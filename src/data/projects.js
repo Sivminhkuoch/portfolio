@@ -34,17 +34,35 @@ export const SKILLS = [
   {
     groupEn: "Backend",
     groupKh: "Backend",
-    items: ["PHP", "Laravel", "REST APIs", "Java (OOP)"],
+    items: [
+      { name: "PHP", level: 90 },
+      { name: "Laravel", level: 90 },
+      { name: "REST APIs", level: 85 },
+      { name: "Java (OOP)", level: 75 },
+    ],
   },
   {
     groupEn: "Frontend",
     groupKh: "Frontend",
-    items: ["JavaScript", "React", "Vite", "Tailwind CSS", "jQuery", "Bootstrap"],
+    items: [
+      { name: "JavaScript", level: 85 },
+      { name: "jQuery", level: 85 },
+      { name: "Bootstrap", level: 85 },
+      { name: "Tailwind CSS", level: 80 },
+      { name: "Vite", level: 40 },
+      { name: "React", level: 40 },
+    ],
   },
   {
     groupEn: "Database & Tools",
     groupKh: "មូលដ្ឋានទិន្នន័យ & ឧបករណ៍",
-    items: ["MySQL", "PostgreSQL", "Git & GitHub", "Hoppscotch", "Render"],
+    items: [
+      { name: "MySQL", level: 90 },
+      { name: "Git & GitHub", level: 85 },
+      { name: "Hoppscotch", level: 80 },
+      { name: "PostgreSQL", level: 75 },
+      { name: "Render", level: 75 },
+    ],
   },
 ];
 

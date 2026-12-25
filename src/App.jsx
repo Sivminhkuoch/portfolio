@@ -130,7 +130,7 @@ function runTerminalCommand(raw, onSelectProject) {
       ];
     case "stack":
       return SKILLS.map(
-        (g) => `${g.groupEn.padEnd(16, " ")}: ${g.items.join(", ")}`
+        (g) => `${g.groupEn.padEnd(16, " ")}: ${g.items.map((s) => s.name).join(", ")}`
       );
     case "projects":
       return PROJECTS.map(
@@ -544,24 +544,71 @@ export default function App() {
                 key={group.groupEn}
                 className="rounded-xl border border-[var(--border)] bg-[var(--surface)]/90 p-5 transition hover:border-[var(--border)]/90"
               >
-                <p className="mb-3 text-sm font-semibold text-white">
+                <p className="mb-4 text-sm font-semibold text-white">
                   {lang === "en" ? group.groupEn : group.groupKh}
                 </p>
-                <div className="flex flex-wrap gap-2">
+                <div className="space-y-2.5">
                   {group.items.map((skill) => {
-                    const isSelected = activeSkill === skill;
+                    const isSelected = activeSkill === skill.name;
+                    const filledDiamonds = Math.round(skill.level / 20);
+                    const tierLabel =
+                      lang === "en"
+                        ? skill.level >= 90
+                          ? "Core"
+                          : skill.level >= 80
+                            ? "Strong"
+                            : skill.level >= 60
+                              ? "Growing"
+                              : "Beginner"
+                        : skill.level >= 90
+                          ? "ស្នូល"
+                          : skill.level >= 80
+                            ? "រឹងមាំ"
+                            : skill.level >= 60
+                              ? "កំពុងអភិវឌ្ឍ"
+                              : "កម្រិតដំបូង";
                     return (
                       <button
-                        key={skill}
+                        key={skill.name}
                         type="button"
-                        onClick={() => toggleSkill(skill)}
-                        className={`rounded-md border px-2.5 py-1 font-mono-code text-xs transition ${
+                        onClick={() => toggleSkill(skill.name)}
+                        className={`group/bar flex w-full items-center justify-between rounded-lg border px-3 py-2.5 text-left transition ${
                           isSelected
-                            ? "border-[var(--cyan)] bg-[var(--cyan)]/15 text-white shadow-sm"
-                            : "border-[var(--border)] bg-[var(--bg)] text-[var(--cyan)] hover:border-[var(--blue)]"
+                            ? "border-[var(--cyan)] bg-[var(--cyan)]/10"
+                            : "border-transparent bg-[var(--bg)]/55 hover:border-[var(--border)] hover:bg-[var(--bg)]"
                         }`}
                       >
-                        {skill}
+                        <div>
+                          <div
+                            className={`font-mono-code text-xs ${
+                              isSelected
+                                ? "font-semibold text-white"
+                                : "font-medium text-[var(--text)] group-hover/bar:text-[var(--cyan)]"
+                            }`}
+                          >
+                            {skill.name}
+                          </div>
+                          <div className="text-[11px] text-[var(--muted)]">
+                            {tierLabel}
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-2" aria-hidden="true">
+                          {Array.from({ length: 5 }, (_, idx) => {
+                            const filled = idx < filledDiamonds;
+                            return (
+                              <span
+                                key={idx}
+                                className={`inline-block h-2.5 w-2.5 rotate-45 rounded-[2px] transition-colors duration-200 ${
+                                  filled
+                                    ? isSelected
+                                      ? "bg-[var(--cyan)]"
+                                      : "bg-[var(--blue)] group-hover/bar:bg-[var(--cyan)]"
+                                    : "border border-[var(--border)]"
+                                }`}
+                              />
+                            );
+                          })}
+                        </div>
                       </button>
                     );
                   })}
