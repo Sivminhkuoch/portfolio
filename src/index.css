@@ -1,5 +1,62 @@
 @import "tailwindcss";
 
+:root {
+  --bg: #131826;
+  --surface: #1c2333;
+  --surface-hover: #242d42;
+  --border: #2e3852;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --blue: #38bdf8;
+  --cyan: #67e8f9;
+  --purple: #a78bfa;
+  --green: #34d399;
+}
+
+* {
+  box-sizing: border-box;
+}
+
 html {
   scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Kantumruy Pro", sans-serif;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(56, 189, 248, 0.14), transparent),
+    radial-gradient(ellipse 50% 40% at 90% 20%, rgba(167, 139, 250, 0.09), transparent),
+    linear-gradient(to right, rgba(46, 56, 82, 0.18) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(46, 56, 82, 0.18) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+}
+
+.font-mono-code {
+  font-family: "JetBrains Mono", monospace;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.animate-cursor {
+  animation: blink 1.1s infinite;
 }
